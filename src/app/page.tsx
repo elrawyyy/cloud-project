@@ -1,66 +1,44 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import { ArrowRight, Server, Database, Shield } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{ padding: '2rem 0' }}>
+      <header className="text-center" style={{ marginBottom: '4rem' }}>
+        <h1 style={{ fontSize: '3.5rem', marginBottom: '1rem' }} className="animate-fade-in">
+          Connect Your Cloud With <br />
+          <span className="text-gradient">Elegance and Speed</span>
+        </h1>
+        <p className="text-muted animate-fade-in delay-100" style={{ fontSize: '1.25rem', maxWidth: '600px', margin: '0 auto', marginBottom: '2rem' }}>
+          Experience a seamlessly integrated AWS dashboard wrapped in a beautiful, highly responsive glassmorphism UI.
+        </p>
+        <div className="flex-center animate-fade-in delay-200">
+          <Link href="/dashboard" className="btn-primary">
+            View Dashboard <ArrowRight size={18} />
+          </Link>
+          <Link href="/about" className="btn-secondary">
+            Learn More
+          </Link>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+      
+      <section className="grid-cards animate-fade-in delay-300">
+        <div className="card glass-panel flex-center" style={{ flexDirection: 'column' }}>
+          <Server size={40} color="#00e5ff" className="mb-2" />
+          <h3>Serverless Scale</h3>
+          <p className="text-muted text-center" style={{ marginTop: '0.5rem' }}>Powered by Next.js API Routes interacting securely with AWS resources.</p>
         </div>
-      </main>
+        <div className="card glass-panel flex-center" style={{ flexDirection: 'column' }}>
+          <Database size={40} color="#bd00ff" className="mb-2" />
+          <h3>Direct Integration</h3>
+          <p className="text-muted text-center" style={{ marginTop: '0.5rem' }}>Leveraging the official AWS SDK v3 for optimized API calls.</p>
+        </div>
+        <div className="card glass-panel flex-center" style={{ flexDirection: 'column' }}>
+          <Shield size={40} color="#00e5ff" className="mb-2" />
+          <h3>Secure By Default</h3>
+          <p className="text-muted text-center" style={{ marginTop: '0.5rem' }}>Server-side secrets management. Credentials never leak to the client.</p>
+        </div>
+      </section>
     </div>
   );
 }
